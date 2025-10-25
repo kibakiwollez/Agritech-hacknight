@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriConnect Kenya — Market Prices</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header small">
+    <div class="brand">
+      <div class="logo">AC</div>
+      <div>
+        <h1>Market Prices</h1>
+        <p class="lead">Live sample prices (demo)</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="market.html">Market Prices</a>
+    <a href="trends.html">Market Trends</a>
+  </nav>
+
+  <main class="container">
+    <section class="card fullwidth">
+      <h2>📈 Current Market Prices</h2>
+
+      <div class="filters">
+        <label>Crop:
+          <select id="filterCrop">
+            <option value="">All</option>
+          </select>
+        </label>
+        <label>County:
+          <select id="filterCounty">
+            <option value="">All</option>
+          </select>
+        </label>
+      </div>
+
+      <table id="pricesTable">
+        <thead>
+          <tr><th>Crop</th><th>Region</th><th>Price (Ksh/unit)</th><th>Last Updated</th></tr>
+        </thead>
+        <tbody>
+          <!-- initial rows are injected by JS -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2025 AgriConnect Kenya
+  </footer>
+
+  <script>
+    // Simple sample dataset (shared with the index page in real app)
+    const prices = [
+      {crop:'Maize', county:'Eldoret', price:'45', updated:'24 Oct 2025'},
+      {crop:'Beans', county:'Nyeri', price:'95', updated:'24 Oct 2025'},
+      {crop:'Tomatoes', county:'Nakuru', price:'60', updated:'24 Oct 2025'},
+      {crop:'Maize', county:'Nakuru', price:'46', updated:'20 Oct 2025'},
+      {crop:'Beans', county:'Kakamega', price:'88', updated:'18 Oct 2025'}
+    ];
+
+    const tbody = document.querySelector('#pricesTable tbody');
+    const filterCrop = document.getElementById('filterCrop');
+    const filterCounty = document.getElementById('filterCounty');
+
+    function populateFilters(){
+      const crops = Array.from(new Set(prices.map(p=>p.crop)));
+      const counties = Array.from(new Set(prices.map(p=>p.county)));
+      crops.forEach(c=> filterCrop.appendChild(new Option(c,c)));
+      counties.forEach(c=> filterCounty.appendChild(new Option(c,c)));
+    }
+
+    function render(){
+      tbody.innerHTML = '';
+      const fc = filterCrop.value, fco = filterCounty.value;
+      prices.forEach(p=>{
+        if((fc && p.crop!==fc) || (fco && p.county!==fco)) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${p.crop}</td><td>${p.county}</td><td>${p.price}</td><td>${p.updated}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    filterCrop.addEventListener('change', render);
+    filterCounty.addEventListener('change', render);
+
+    populateFilters();
+    render();
+  </script>
+</body>
+</html>

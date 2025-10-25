@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriConnect Kenya — Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="market.html">
+  <link rel="stylesheet" href="trends.html">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">AC</div>
+      <div>
+        <h1>AgriConnect Kenya</h1>
+        <p class="lead">Direct market prices, buyer matching, and SMS alerts for smallholder farmers</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="market.html">Market Prices</a>
+    <a href="trends.html">Market Trends</a>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2>🌾 Farmer Registration (Web + SMS)</h2>
+      <form id="farmerForm">
+        <label for="f-name">Full name</label>
+        <input id="f-name" type="text" placeholder="e.g. Jane Wambui" required />
+
+        <label for="f-phone">Phone number</label>
+        <input id="f-phone" type="text" placeholder="e.g. 0722000123" required />
+
+        <label for="f-county">County</label>
+        <input id="f-county" type="text" placeholder="e.g. Nakuru" required />
+
+        <label for="f-crop">Main crop(s)</label>
+        <input id="f-crop" type="text" placeholder="e.g. Maize, Beans" required />
+
+        <div class="buttons">
+          <button class="btn primary" type="submit">Register Farmer</button>
+          <button class="btn ghost" type="button" id="smsRegister">Register via SMS</button>
+        </div>
+      </form>
+
+      <div class="sms-note">
+        <strong>SMS registration:</strong> Send <code>REGISTER [COUNTY] [CROP]</code> to <strong>20010</strong>.
+        Example: <em>REGISTER NAKURU MAIZE</em>
+      </div>
+    </section>
+     <hr style="border: 30px solid black; border-radius: 8px; margin: 0px 0;">
+    <section class="card">
+      <h2>🧑🏾‍💼Buyer Portal — Post Demand</h2>
+      <form id="buyerForm">
+        <label for="b-name">Buyer name / Business</label>
+        <input id="b-name" type="text" placeholder="e.g. FreshFarm Ltd" required />
+
+        <label for="b-phone">Contact phone</label>
+        <input id="b-phone" type="text" placeholder="e.g. 0712000123" required />
+
+        <label for="b-crop">Crop</label>
+        <input id="b-crop" type="text" placeholder="e.g. Maize" required />
+
+        <label for="b-qty">Quantity (bags/kg)</label>
+        <input id="b-qty" type="text" placeholder="e.g. 100 bags" />
+
+        <label for="b-price">Offer price (Ksh per unit)</label>
+        <input id="b-price" type="text" placeholder="e.g. 4300 (per 90kg bag)" />
+
+        <div class="buttons">
+          <button class="btn primary" type="submit">Post Demand</button>
+          <button class="btn ghost" type="button" id="clearBuy">Clear</button>
+        </div>
+      </form>
+
+      <p class="muted">When a buyer posts demand, nearby registered farmers receive an SMS with the offer and buyer contact (simulated in this prototype).</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2025 AgriConnect Kenya — Prototype
+  </footer>
+
+  <script>
+    // Simple demo JS: shows alerts and logs (no external libraries required)
+    const logEl = document.getElementById('log');
+    function writeLog(msg){
+      const p = document.createElement('div');
+      p.textContent = `[${new Date().toLocaleString()}] ${msg}`;
+      p.className = 'log-item';
+      logEl.prepend(p);
+    }
+
+    document.getElementById('farmerForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('f-name').value;
+      writeLog(`Farmer registered: ${name}`);
+      alert('Farmer registered (demo).');
+      e.target.reset();
+    });
+
+    document.getElementById('smsRegister').addEventListener('click', ()=>{
+      alert('To register via SMS, send: REGISTER [COUNTY] [CROP] to 20010. Example: REGISTER NAKURU MAIZE');
+    });
+
+    document.getElementById('buyerForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('b-name').value;
+      writeLog(`Buyer posted demand: ${name}`);
+      alert('Buyer demand posted (demo). Matching farmers would be notified (simulated).');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

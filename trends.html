@@ -1,0 +1,89 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Trends - AgriConnect Kenya</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {font-family: Arial, sans-serif; background-color: #f3f9f3; margin: 0;}
+    header {background-color: #2f855a; color: white; text-align: center; padding: 20px;}
+    nav {background-color: #276749; padding: 10px; text-align: center;}
+    nav a {color: white; margin: 0 15px; text-decoration: none; font-weight: bold;}
+    nav a:hover {text-decoration: underline;}
+    .container {padding: 20px;}
+    footer {background-color: #2f855a; color: white; text-align: center; padding: 10px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 Market Trends</h1>
+    <p>Visualizing price changes over time for key crops</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="market.html">Market Prices</a>
+    <a href="trends.html">Market Trends</a>
+  </nav>
+
+  <div class="container">
+    <canvas id="priceTrend" width="400" height="200"></canvas>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('priceTrend').getContext('2d');
+
+    const chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['June', 'July', 'August', 'September', 'October'],
+        datasets: [
+          {
+            label: 'Maize Prices (Ksh/kg)',
+            data: [40, 42, 45, 44, 46],
+            borderColor: '#2f855a',
+            backgroundColor: '#2f855a33',
+            borderWidth: 2,
+            fill: false,
+            tension: 0.3
+          },
+          {
+            label: 'Beans Prices (Ksh/kg)',
+            data: [90, 92, 94, 93, 95],
+            borderColor: 'blue',
+            backgroundColor: '#dd6b2033',
+            borderWidth: 2,
+            fill: false,
+            tension: 0.3
+          },
+          {
+            label: 'Tomatoes Prices (Ksh/kg)',
+            data: [55, 58, 59, 57, 60],
+            borderColor: '#e53e3e',
+            backgroundColor: '#e53e3e33',
+            borderWidth: 2,
+            fill: false,
+            tension: 0.3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' },
+          title: { display: true, text: 'Market Price Trends (June–October 2025)' }
+        },
+        scales: {
+          y: { beginAtZero: false, title: { display: true, text: 'Price (Ksh/kg)' } },
+          x: { title: { display: true, text: 'Month' } }
+        }
+      }
+    });
+  </script>
+
+  <footer>
+    © 2025 AgriConnect Kenya — Data-driven farming for a better future
+  </footer>
+</body>
+</html>
